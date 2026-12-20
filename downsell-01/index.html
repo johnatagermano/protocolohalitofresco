@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Última Chance — 15 Receitas Naturais Essenciais | Protocolo Hálito Fresco</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- =====================================================================
+       PIXEL / RASTREAMENTO (OPCIONAL)
+       Cole aqui seu Meta Pixel / UTMify caso deseje rastrear visualizações
+       específicas desta página de Downsell 01.
+  ===================================================================== -->
+
+  <style>
+    :root {
+      --teal-dark: #062223;
+      --teal-main: #0B3B3C;
+      --emerald: #0E9F6E;
+      --emerald-bright: #16A34A;
+      --mint-bg: #F4FBF9;
+      --mint-soft: #E4F3EC;
+      --mint-border: #BFE5D2;
+      --orange-accent: #F97316;
+      --orange-dark: #EA580C;
+      --red-alert: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --white: #FFFFFF;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 14px rgba(11, 59, 60, 0.06);
+      --shadow-md: 0 12px 30px rgba(11, 59, 60, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--mint-bg) 0%, #FFFFFF 40%, var(--mint-bg) 100%);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* 1. Faixa de Interrupção (Downsell) */
+    .top-stop {
+      background: linear-gradient(90deg, #DC2626 0%, #EA580C 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .top-subbar {
+      background: var(--teal-main);
+      color: #D1FAE5;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* 2. Hero Direto e Empático */
+    .hero {
+      padding: 26px 0 20px;
+      text-align: center;
+    }
+
+    .last-chance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--red-soft);
+      color: var(--red-alert);
+      border: 1px solid #FECACA;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 4.6vw, 2.05rem);
+      line-height: 1.2;
+      color: var(--teal-main);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--emerald);
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 10px;
+    }
+
+    .hero p strong {
+      color: var(--teal-main);
+    }
+
+    /* 3. Card Comparativo de Desconto Imediato */
+    .compare-card {
+      background: linear-gradient(135deg, var(--teal-main) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin: 18px 0 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .compare-tag {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      color: #FDBA74;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .compare-card h2 {
+      font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+      margin-bottom: 8px;
+    }
+
+    .compare-card h2 span {
+      color: #FDE047;
+    }
+
+    .compare-card p {
+      font-size: 0.9rem;
+      color: #D1FAE5;
+      max-width: 500px;
+      margin: 0 auto 16px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .compare-col {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 10px;
+    }
+
+    .compare-col.highlight {
+      background: rgba(14, 159, 110, 0.24);
+      border: 1.5px solid #34D399;
+    }
+
+    .compare-col small {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+
+    .compare-col.highlight small {
+      color: #A7F3D0;
+      font-weight: 700;
+    }
+
+    .compare-col strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      display: block;
+    }
+
+    .compare-col.old strong {
+      color: #94A3B8;
+      text-decoration: line-through;
+    }
+
+    .compare-col.highlight strong {
+      color: #FDE047;
+    }
+
+    /* 4. Destaques Rápidos (Leitura em 3 segundos) */
+    .highlights-title {
+      text-align: center;
+      font-size: 1.12rem;
+      color: var(--teal-main);
+      margin-bottom: 14px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mini-item {
+      background: var(--white);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mini-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .mini-item h3 {
+      font-size: 0.88rem;
+      color: var(--teal-main);
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+
+    .mini-item p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .extra-bar {
+      background: var(--mint-soft);
+      border: 1px dashed var(--emerald);
+      color: var(--teal-main);
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    /* 5. Caixa de Oferta Final + Botão 1 Clique Cakto */
+    .offer-box {
+      background: var(--white);
+      border: 2px solid var(--orange-accent);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .offer-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--orange-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .offer-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      color: var(--teal-main);
+      margin-bottom: 12px;
+    }
+
+    .price-from {
+      font-size: 0.98rem;
+      color: #64748B;
+    }
+
+    .price-from s {
+      color: #94A3B8;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .price-now {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.8rem, 10vw, 3.7rem);
+      font-weight: 800;
+      color: var(--emerald-bright);
+      line-height: 1.05;
+      margin: 4px 0 8px;
+    }
+
+    .price-now small {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .save-pill {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .cakto-cta-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .btn-accept {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-accept:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.42);
+    }
+
+    .btn-decline {
+      display: inline-block;
+      color: #64748B;
+      font-size: 0.83rem;
+      text-decoration: underline;
+      margin-top: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .btn-decline:hover {
+      color: var(--red-alert);
+    }
+
+    .secure-note {
+      font-size: 0.78rem;
+      color: #64748B;
+    }
+
+    /* 6. Timer Compacto de 5 Minutos */
+    .timer-strip {
+      background: var(--red-soft);
+      border: 1px solid #FECACA;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      text-align: center;
+    }
+
+    .timer-strip span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #991B1B;
+    }
+
+    .timer-clock {
+      background: var(--red-alert);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 6px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    /* 7. Garantia Compacta (Verde-Petróleo) */
+    .guarantee-box {
+      background: linear-gradient(180deg, var(--teal-main) 0%, var(--teal-dark) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .guarantee-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #6EE7B7;
+      color: #A7F3D0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .guarantee-box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .guarantee-box p {
+      font-size: 0.88rem;
+      color: #D1FAE5;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Rodapé */
+    footer {
+      border-top: 1px solid #E2E8F0;
+      padding: 20px 18px 30px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #64748B;
+      background: var(--white);
+    }
+
+    footer p {
+      max-width: 600px;
+      margin: 0 auto 6px;
+    }
+
+    footer a {
+      color: var(--teal-main);
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 540px) {
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-accept {
+        font-size: 0.94rem;
+        padding: 16px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. FAIXA DE INTERRUPÇÃO -->
+  <div class="top-stop">
+    ✋ ESPERE! NÃO VÁ EMBORA AINDA — ÚLTIMA CONDIÇÃO LIBERADA!
+  </div>
+  <div class="top-subbar">
+    Seu Protocolo Hálito Fresco já está garantido • Esta tela aparece apenas 1 vez
+  </div>
+
+  <main class="container">
+    <!-- 2. HERO EMPÁTICO -->
+    <section class="hero">
+      <div class="last-chance-pill">Desconto Final de 52% • Somente Agora</div>
+      <h1>
+        Tudo bem se R$ 42,00 pesou agora. Leve a
+        <span>Edição Essencial com as 15 Receitas Mais Pedidas</span>
+        por menos da metade do valor.
+      </h1>
+      <p>
+        Eu não quero que você saia daqui sem ter as nossas receitas naturais mais usadas no dia a dia.
+        Por isso, liberei a <strong>versão enxuta e direta ao ponto</strong> para caber fácil no seu bolso hoje.
+      </p>
+    </section>
+
+    <!-- 3. COMPARATIVO DE PREÇO -->
+    <!--
+      DICA DE TESTE A/B:
+      Se preferir testar R$ 24,90 em vez de R$ 19,90 (ou oferecer as 30 receitas completas
+      com desconto), basta alterar os números de preço abaixo e na caixa de oferta.
+    -->
+    <section class="compare-card">
+      <div class="compare-tag">Condição Única de Saída</div>
+      <h2>15 RECEITAS NATURAIS ESSENCIAIS <span>COM MAIS DE 50% OFF</span></h2>
+      <p>
+        As 15 fórmulas naturais mais elogiadas para digestão leve, desinchaço, imunidade, energia e frescor — com preparo em 3 minutos.
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-col old">
+          <small>Oferta anterior</small>
+          <strong>R$ 42,00</strong>
+        </div>
+        <div class="compare-col highlight">
+          <small>Somente nesta tela</small>
+          <strong>R$ 19,90</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DESTAQUES RÁPIDOS -->
+    <section>
+      <h2 class="highlights-title">Veja o que você já desbloqueia imediatamente:</h2>
+
+      <div class="mini-grid">
+        <div class="mini-item">
+          <div class="mini-icon">🍵</div>
+          <div>
+            <h3>Infusão Digestiva Matinal</h3>
+            <p>Leveza no estômago logo ao acordar e após refeições.</p>
+          </div>
+        </div>
+
+        <div class="mini-item">
+          <div class="mini-icon">🔥</div>
+          <div>
+            <h3>Chá Natural Desinchaço</h3>
+            <p>Ervas simples para reduzir a sensação de peso e retenção.</p>
+          </div>
+        </div>
+
+        <div class="mini-item">
+          <div class="mini-icon">🌿</div>
+          <div>
+            <h3>Tônico Verde Detox</h3>
+            <p>Apoio natural ao fígado para dias de refeições pesadas.</p>
+          </div>
+        </div>
+
+        <div class="mini-item">
+          <div class="mini-icon">🛡️</div>
+          <div>
+            <h3>Shot Diário de Imunidade</h3>
+            <p>Mistura tradicional de 2 minutos para fortalecer a rotina.</p>
+          </div>
+        </div>
+
+        <div class="mini-item">
+          <div class="mini-icon">🌙</div>
+          <div>
+            <h3>Infusão Sono Reparador</h3>
+            <p>Chá calmante natural para dormir melhor e acordar leve.</p>
+          </div>
+        </div>
+
+        <div class="mini-item">
+          <div class="mini-icon">🌬️</div>
+          <div>
+            <h3>Spray Natural Portátil</h3>
+            <p>Complemento perfeito do Hálito Fresco fora de casa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="extra-bar">
+        + 9 receitas naturais essenciais extras com medidas exatas e ingredientes de mercado!
+      </div>
+    </section>
+
+    <!-- 5. CAIXA DE OFERTA FINAL + ESPAÇO CAKTO 1 CLIQUE -->
+    <section class="offer-box" id="oferta-downsell">
+      <div class="offer-kicker">🔥 Última chance antes de ir para o seu acesso</div>
+      <div class="offer-title">Adicione ao seu pedido com apenas 1 clique</div>
+
+      <div class="price-from">De <s>R$ 42,00</s> por apenas:</div>
+      <div class="price-now"><small>R$</small> 19<small>,90</small></div>
+      <div class="save-pill">Pagamento único • Acesso vitalício imediato</div>
+
+      <!-- =================================================================
+           ÁREA DO DOWNSELL 1 CLIQUE DA CAKTO
+           1) Na Cakto, configure este Downsell de R$ 19,90 (ou R$ 24,90)
+              como destino do link de recusa do Upsell 01.
+           2) Substitua o bloco abaixo pelo widget HTML da Cakto OU cole
+              os links diretos de aceite (1 clique) e de recusa (página de obrigado).
+      ================================================================= -->
+      <div id="cakto-downsell-1" class="cakto-cta-wrapper">
+        <a
+          href="https://pay.cakto.com.br/4bwosba"
+          class="btn-accept cakto-pass-params"
+        >
+          SIM, QUERO AS 15 RECEITAS POR APENAS R$ 19,90
+        </a>
+
+        <a
+          href="https://protocolohalitofresco.vercel.app/membros"
+          class="btn-decline cakto-pass-params"
+        >
+          Não obrigado, quero abrir mão desse desconto final e ir para o meu acesso
+        </a>
+
+        <div class="secure-note">
+          🔒 Cobrança segura com 1 clique pela Cakto • Sem digitar cartão novamente
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TIMER COMPACTO DE 5 MINUTOS -->
+    <section class="timer-strip">
+      <span>⏳ Esta oferta única encerra em:</span>
+      <div class="timer-clock" id="downsell-timer" aria-live="polite">04:59</div>
+    </section>
+
+    <!-- 7. GARANTIA 30 DIAS -->
+    <section class="guarantee-box">
+      <div class="guarantee-pill">✓ Garantia Risco Zero de 30 Dias</div>
+      <h2>Teste sem nenhum risco por 30 dias completos</h2>
+      <p>
+        Se você não amar as receitas ou achar que não valeu os R$ 19,90, basta enviar uma mensagem para o nosso e-mail de suporte
+        <strong>assessoria7digitos@proton.me</strong> dentro de 30 dias e devolvemos 100% do valor sem perguntas.
+      </p>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p><strong>Protocolo Hálito Fresco</strong> © <span id="current-year"></span> — Todos os direitos reservados.</p>
+    <p>
+      Material informativo e educacional sobre receitas naturais de bem-estar. Não substitui orientação médica ou odontológica profissional.
+    </p>
+    <p>
+      <a href="/privacidade">Política de Privacidade</a> |
+      <a href="/termos">Termos de Uso</a>
+    </p>
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPTS: TIMER DE 5 MINUTOS + REPASSE AUTOMÁTICO DE PARÂMETROS CAKTO/UTMs
+  ===================================================================== -->
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Cronômetro regressivo de 5 minutos (mais curto que o Upsell 01 para urgência real)
+    (function () {
+      const STORAGE_KEY = 'phf_downsell01_deadline';
+      const DURATION_MS = 5 * 60 * 1000;
+      let deadline = parseInt(sessionStorage.getItem(STORAGE_KEY), 10);
+
+      if (!deadline || isNaN(deadline) || deadline < Date.now()) {
+        deadline = Date.now() + DURATION_MS;
+        sessionStorage.setItem(STORAGE_KEY, String(deadline));
+      }
+
+      const clockEl = document.getElementById('downsell-timer');
+
+      function tick() {
+        const diff = Math.max(0, deadline - Date.now());
+        const mins = Math.floor(diff / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        clockEl.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // Repassa automaticamente os parâmetros da Cakto (order_code, refId, sck, fbc, fbp, UTMs)
+    (function () {
+      const query = window.location.search;
+      if (!query) return;
+
+      document.querySelectorAll('a.cakto-pass-params').forEach(function (link) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('COLE_AQUI') || href.startsWith('#')) return;
+        const separator = href.includes('?') ? '&' : '?';
+        link.setAttribute('href', href + separator + query.substring(1));
+      });
+    })();
+  </script>
+
+  <!-- =====================================================================
+       SCRIPT GLOBAL DE 1 CLIQUE DA CAKTO (SE FORNECIDO PELO PAINEL)
+       Cole aqui a tag <script src="..."> oficial da Cakto antes de </body>.
+  ===================================================================== -->
+</body>
+</html>
