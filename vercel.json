@@ -4,8 +4,16 @@
     "trailingSlash": false,
     "rewrites": [
         {
-            "source": "/(.*)",
-            "destination": "/index.html"
+            "source": "/membros",
+            "destination": "/membros/index.html"
+        },
+        {
+            "source": "/upsell-01",
+            "destination": "/upsell-01/index.html"
+        },
+        {
+            "source": "/downsell-01",
+            "destination": "/downsell-01/index.html"
         }
     ],
     "headers": [
