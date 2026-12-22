@@ -15,20 +15,20 @@
       --teal-main: #0B3B3C;
       --emerald: #0E9F6E;
       --emerald-bright: #16A34A;
-      --emerald-soft: #ECFDF5;
       --mint-bg: #F4FBF9;
       --mint-soft: #E4F3EC;
       --mint-border: #BFE5D2;
-      --orange-accent: #F97316;
-      --orange-hover: #EA580C;
+      --orange: #F97316;
+      --orange-dark: #EA580C;
+      --gold: #FDE047;
       --text-main: #0F172A;
       --text-muted: #475569;
-      --border-light: #E2E8F0;
+      --border: #E2E8F0;
       --white: #FFFFFF;
       --radius-lg: 18px;
       --radius-md: 12px;
       --shadow-sm: 0 4px 14px rgba(11, 59, 60, 0.06);
-      --shadow-md: 0 14px 34px rgba(11, 59, 60, 0.12);
+      --shadow-md: 0 14px 32px rgba(11, 59, 60, 0.11);
     }
 
     * {
@@ -39,10 +39,10 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, var(--mint-bg) 0%, #FFFFFF 45%, var(--mint-bg) 100%);
+      background: linear-gradient(180deg, var(--mint-bg) 0%, #FFFFFF 38%, var(--mint-bg) 100%);
       color: var(--text-main);
+      line-height: 1.55;
       min-height: 100vh;
-      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -55,63 +55,65 @@
       display: none !important;
     }
 
-    /* =====================================================================
-       TELA DE LOGIN (E-MAIL DA COMPRA)
-    ===================================================================== */
-    .login-wrapper {
+    /* ===== TELA DE LOGIN ===== */
+    .login-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px;
-      background: radial-gradient(circle at top, #114E4F 0%, var(--teal-main) 45%, var(--teal-dark) 100%);
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #0E4D4E 0%, var(--teal-main) 45%, var(--teal-dark) 100%);
     }
 
     .login-card {
       width: 100%;
       max-width: 430px;
       background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 32px 26px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.30);
+      border-radius: 22px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
       text-align: center;
     }
 
-    .brand-mark {
+    .brand-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--mint-soft);
-      border: 1px solid var(--mint-border);
       color: var(--teal-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      border: 1px solid var(--mint-border);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
     }
 
     .login-card h1 {
       font-size: 1.55rem;
       color: var(--teal-main);
       margin-bottom: 8px;
-      line-height: 1.2;
+      line-height: 1.22;
     }
 
-    .login-card p.login-sub {
+    .login-card p {
       font-size: 0.92rem;
       color: var(--text-muted);
       margin-bottom: 22px;
+    }
+
+    .unlock-notice {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      text-align: left;
     }
 
     .form-group {
@@ -131,28 +133,20 @@
       width: 100%;
       padding: 14px 16px;
       border: 1.5px solid #CBD5E1;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
+      font-size: 0.96rem;
       font-family: inherit;
-      font-size: 16px;
       color: var(--text-main);
-      background: var(--white);
-      -webkit-appearance: none;
-      appearance: none;
+      outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .form-input.is-invalid {
-      border-color: #DC2626;
-      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
-    }
-
     .form-input:focus {
-      outline: none;
       border-color: var(--emerald);
       box-shadow: 0 0 0 4px rgba(14, 159, 110, 0.14);
     }
 
-    .error-msg {
+    .login-error {
       color: #DC2626;
       font-size: 0.82rem;
       font-weight: 600;
@@ -161,82 +155,88 @@
     }
 
     .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      min-height: 52px;
-      background: linear-gradient(180deg, #10B981 0%, var(--emerald) 100%);
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
       color: var(--white);
       border: none;
-      border-radius: var(--radius-md);
-      padding: 15px 18px;
+      border-radius: 12px;
+      padding: 15px 20px;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
       font-weight: 800;
-      font-size: 1rem;
       cursor: pointer;
-      -webkit-appearance: none;
-      appearance: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      box-shadow: 0 8px 20px rgba(14, 159, 110, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.30);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(14, 159, 110, 0.35);
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.38);
     }
 
-    .login-footer-note {
+    .login-foot {
       margin-top: 18px;
       font-size: 0.78rem;
       color: #64748B;
-      line-height: 1.45;
     }
 
-    /* =====================================================================
-       ÁREA DE MEMBROS (PAINEL DE ENTREGÁVEIS)
-    ===================================================================== */
+    .login-foot a {
+      color: var(--teal-main);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ===== CABEÇALHO DA ÁREA DE MEMBROS ===== */
     .topbar {
-      background: linear-gradient(90deg, var(--teal-dark) 0%, var(--teal-main) 100%);
+      background: linear-gradient(135deg, var(--teal-main) 0%, var(--teal-dark) 100%);
       color: var(--white);
-      padding: 14px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 18px rgba(6, 34, 35, 0.18);
+      padding: 16px 18px;
+      border-bottom: 3px solid var(--emerald);
     }
 
     .topbar-inner {
-      max-width: 860px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .topbar-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.96rem;
     }
 
-    .topbar-badge {
-      background: rgba(16, 185, 129, 0.22);
+    .topbar-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(14, 159, 110, 0.25);
       border: 1px solid rgba(110, 231, 183, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .topbar-brand strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.15;
+    }
+
+    .topbar-brand span {
+      font-size: 0.76rem;
       color: #A7F3D0;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
     }
 
     .topbar-user {
@@ -245,14 +245,6 @@
       gap: 10px;
       font-size: 0.82rem;
       color: #D1FAE5;
-    }
-
-    .user-email-pill {
-      max-width: 190px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      opacity: 0.9;
     }
 
     .btn-logout {
@@ -267,19 +259,18 @@
     }
 
     .btn-logout:hover {
-      background: rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.22);
     }
 
+    /* ===== CONTEÚDO PRINCIPAL ===== */
     .container {
-      width: 100%;
-      max-width: 860px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 26px 18px 46px;
+      padding: 24px 16px 48px;
     }
 
-    /* Banner de Boas-Vindas Compacto */
-    .welcome-card {
-      background: linear-gradient(135deg, var(--teal-main) 0%, var(--teal-dark) 100%);
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--teal-main) 0%, #093031 100%);
       color: var(--white);
       border-radius: var(--radius-lg);
       padding: 24px 22px;
@@ -287,883 +278,758 @@
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .welcome-pill {
-      align-self: flex-start;
-      background: rgba(14, 159, 110, 0.25);
-      border: 1px solid rgba(110, 231, 183, 0.45);
-      color: #A7F3D0;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .welcome-card h1 {
-      font-size: clamp(1.35rem, 4vw, 1.75rem);
-      line-height: 1.2;
-    }
-
-    .welcome-card p {
-      font-size: 0.92rem;
-      color: #D1FAE5;
-      max-width: 640px;
-    }
-
-    .progress-bar-wrap {
-      margin-top: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
-      height: 8px;
-      overflow: hidden;
-      max-width: 340px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #34D399, #FDE047);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-text {
-      font-size: 0.78rem;
-      color: #A7F3D0;
-      font-weight: 600;
-    }
-
-    /* Títulos de Seção */
-    .section-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 26px 0 14px;
-    }
-
-    .section-title-row h2 {
-      font-size: 1.15rem;
-      color: var(--teal-main);
-    }
-
-    .section-count {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--emerald);
-      background: var(--mint-soft);
-      border: 1px solid var(--mint-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Cards dos Entregáveis (PDFs) */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
       gap: 14px;
     }
 
-    .ebook-card {
+    .welcome-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-banner h1 {
+      font-size: clamp(1.3rem, 3.8vw, 1.7rem);
+      margin-bottom: 6px;
+    }
+
+    .welcome-banner p {
+      font-size: 0.92rem;
+      color: #D1FAE5;
+      max-width: 620px;
+    }
+
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #A7F3D0;
+      margin-bottom: 7px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34D399 0%, var(--gold) 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .toast-unlock {
+      background: #ECFDF5;
+      border: 1.5px solid var(--emerald);
+      color: #065F46;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
+      color: var(--teal-main);
+    }
+
+    .section-head span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
       background: var(--white);
-      border: 1px solid var(--border-light);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 18px;
       box-shadow: var(--shadow-sm);
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      gap: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .ebook-card:hover {
+    .card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
+    }
+
+    .card.locked {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px dashed #CBD5E1;
+    }
+
+    .card.done {
       border-color: var(--mint-border);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--mint-bg) 100%);
     }
 
-    .ebook-card.featured {
-      border: 2px solid var(--emerald);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7FDFB 100%);
-    }
-
-    .ebook-card.locked {
-      background: #F8FAFC;
-      border: 1px dashed #CBD5E1;
-    }
-
-    .ebook-left {
+    .card-top {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .ebook-cover {
-      flex-shrink: 0;
-      width: 58px;
-      height: 74px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, var(--teal-main), var(--emerald));
-      color: var(--white);
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
-      box-shadow: 0 6px 14px rgba(11, 59, 60, 0.18);
+      font-size: 1.35rem;
+      flex-shrink: 0;
     }
 
-    .ebook-card.locked .ebook-cover {
-      background: linear-gradient(145deg, #475569, #64748B);
-    }
-
-    .ebook-cover small {
-      font-size: 0.6rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      margin-top: 2px;
-      opacity: 0.9;
-    }
-
-    .ebook-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 5px;
+    .card.locked .card-icon {
+      background: #FFF7ED;
+      border-color: #FED7AA;
     }
 
     .badge {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 2px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .badge-main {
-      background: var(--emerald);
-      color: var(--white);
-    }
-
-    .badge-bonus {
-      background: var(--mint-soft);
-      color: var(--teal-main);
-      border: 1px solid var(--mint-border);
-    }
-
-    .badge-new {
-      background: #FFF7ED;
-      color: #C2410C;
-      border: 1px solid #FED7AA;
-    }
-
-    .badge-locked {
-      background: #FEF3C7;
-      color: #92400E;
-    }
-
-    .badge-done {
+    .badge-ok {
       background: #DCFCE7;
       color: #166534;
     }
 
-    .ebook-info h3 {
-      font-size: 1.02rem;
-      color: var(--teal-main);
-      margin-bottom: 4px;
-      line-height: 1.25;
+    .badge-lock {
+      background: #FFEDD5;
+      color: #9A3412;
     }
 
-    .ebook-info p {
+    .badge-new {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .card h3 {
+      font-size: 1.03rem;
+      color: var(--teal-main);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .card p {
       font-size: 0.86rem;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
-    .ebook-actions {
+    .card-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex-shrink: 0;
-      min-width: 162px;
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-open, .btn-download, .btn-unlock, .btn-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-open {
+      flex: 1;
+      background: var(--teal-main);
+      color: var(--white);
     }
 
     .btn-download {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--emerald);
-      color: var(--white);
-      text-decoration: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 11px 14px;
-      border-radius: 10px;
-      transition: background 0.15s ease;
-    }
-
-    .btn-download:hover {
-      background: #059669;
-    }
-
-    .btn-view {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      flex: 1;
       background: var(--mint-soft);
       color: var(--teal-main);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 8px 12px;
-      border-radius: 10px;
       border: 1px solid var(--mint-border);
-    }
-
-    .btn-view:hover {
-      background: #D1EFE2;
     }
 
     .btn-unlock {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--orange-accent);
+      width: 100%;
+      background: linear-gradient(180deg, #FB923C 0%, var(--orange) 100%);
       color: var(--white);
-      text-decoration: none;
+      padding: 12px 14px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 0.84rem;
-      padding: 12px 14px;
-      border-radius: 10px;
       box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
     }
 
-    .btn-unlock:hover {
-      background: var(--orange-hover);
+    .btn-check {
+      width: 100%;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 0.78rem;
     }
 
-    /* Bloco de Suporte */
+    .card.done .btn-check {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #86EFAC;
+    }
+
+    .price-tag {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .price-tag strong {
+      color: var(--teal-main);
+    }
+
+    /* ===== SUPORTE ===== */
     .support-card {
-      margin-top: 30px;
+      margin-top: 34px;
       background: var(--white);
       border: 1px solid var(--mint-border);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      padding: 22px 20px;
+      text-align: center;
       box-shadow: var(--shadow-sm);
     }
 
     .support-card h3 {
-      font-size: 1rem;
+      font-size: 1.12rem;
       color: var(--teal-main);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .support-card p {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
     .btn-support {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: var(--teal-main);
       color: var(--white);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 12px 18px;
+      padding: 12px 22px;
       border-radius: 10px;
-    }
-
-    .btn-support:hover {
-      background: var(--teal-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
     footer {
       text-align: center;
-      font-size: 0.76rem;
+      padding: 26px 16px 34px;
+      font-size: 0.78rem;
       color: #64748B;
-      padding: 22px 18px 34px;
-      border-top: 1px solid var(--border-light);
+      border-top: 1px solid var(--border);
       background: var(--white);
     }
 
-    @media (max-width: 640px) {
-      .ebook-card {
+    @media (max-width: 520px) {
+      .btn-row {
         flex-direction: column;
-        align-items: stretch;
-      }
-      .ebook-actions {
-        width: 100%;
-        flex-direction: row;
-      }
-      .ebook-actions a {
-        flex: 1;
-      }
-      .user-email-pill {
-        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- =====================================================================
-       1. TELA DE LOGIN COM E-MAIL DA COMPRA
-  ===================================================================== -->
-  <section id="login-screen" class="login-wrapper">
+  <!-- ================= TELA DE LOGIN ================= -->
+  <section id="login-screen" class="login-screen">
     <div class="login-card">
-      <div class="brand-mark">
-        <span class="brand-dot"></span>
-        Protocolo Hálito Fresco
-      </div>
+      <div class="brand-badge">🌿 Área Exclusiva de Membros</div>
+      <h1>Acesse o seu Protocolo Hálito Fresco</h1>
+      <p>Digite o e-mail usado na sua compra para liberar imediatamente todos os seus guias e materiais em PDF.</p>
 
-      <h1>Acesse seus Materiais</h1>
-      <p class="login-sub">
-        Digite o <strong>e-mail utilizado na sua compra</strong> para liberar o download imediato dos seus PDFs.
-      </p>
+      <div id="login-unlock-notice" class="unlock-notice hidden"></div>
 
       <form id="login-form" novalidate>
         <div class="form-group">
-          <label for="buyer-email">E-mail da compra</label>
+          <label for="member-email">Seu e-mail de compra</label>
           <input
             type="email"
-            id="buyer-email"
-            name="email"
+            id="member-email"
             class="form-input"
             placeholder="seuemail@exemplo.com"
             autocomplete="email"
-            inputmode="email"
-            autocapitalize="none"
-            autocorrect="off"
-            spellcheck="false"
-            enterkeyhint="go"
             required
           />
         </div>
-
-        <div id="login-error" class="error-msg hidden"></div>
-
-        <button type="submit" id="login-btn" class="btn-primary">
-          Entrar na Área de Membros →
-        </button>
+        <div id="login-error" class="login-error hidden"></div>
+        <button type="submit" class="btn-primary">ENTRAR NA ÁREA DE MEMBROS →</button>
       </form>
 
-      <p class="login-footer-note">
-        🔒 Acesso exclusivo para clientes. Seu acesso fica salvo neste dispositivo para você baixar seus guias quando quiser.
-      </p>
+      <div class="login-foot">
+        Precisa de ajuda com seu acesso? Escreva para<br />
+        <a href="mailto:assessoria7digitos@proton.me?subject=Suporte%20-%20%C3%81rea%20de%20Membros%20Protocolo%20H%C3%A1lito%20Fresco">assessoria7digitos@proton.me</a>
+      </div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       2. MINI ÁREA DE MEMBROS (ENTREGÁVEIS PRONTOS PARA DOWNLOAD)
-  ===================================================================== -->
-  <div id="members-screen" class="hidden">
+  <!-- ================= ÁREA DE MEMBROS ================= -->
+  <div id="member-app" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-brand">
-          <span>🌿 Protocolo Hálito Fresco</span>
-          <span class="topbar-badge">Área de Membros</span>
+          <div class="topbar-logo">🌿</div>
+          <div>
+            <strong>Protocolo Hálito Fresco</strong>
+            <span>Área de Membros Oficial</span>
+          </div>
         </div>
         <div class="topbar-user">
-          <span id="logged-email" class="user-email-pill"></span>
-          <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+          <span id="user-email-label"></span>
+          <button type="button" id="btn-logout" class="btn-logout">Sair</button>
         </div>
       </div>
     </header>
 
     <main class="container">
-      <!-- Boas-vindas -->
-      <section class="welcome-card">
-        <span class="welcome-pill">✓ Acesso Liberado • Vitalício</span>
-        <h1>Seus guias estão prontos para download</h1>
-        <p>
-          Toque em <strong>Baixar PDF</strong> para salvar no seu celular ou computador, ou em <strong>Abrir agora</strong> para ler direto no navegador.
-        </p>
-        <div class="progress-bar-wrap">
-          <div id="progress-fill" class="progress-bar-fill"></div>
+      <div id="unlock-toast" class="toast-unlock hidden"></div>
+
+      <section class="welcome-banner">
+        <div class="welcome-top">
+          <div>
+            <h1>Bem-vindo(a) ao seu espaço de transformação!</h1>
+            <p>Baixe seus 5 guias principais abaixo, marque cada etapa concluída e acesse os materiais complementares liberados no seu perfil.</p>
+          </div>
         </div>
-        <div id="progress-text" class="progress-text">0 de 5 guias principais baixados</div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>Seu progresso no Protocolo Principal</span>
+            <span id="progress-text">0 de 5 concluídos</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
       </section>
 
-      <!-- Módulo 1: Entregáveis Principais + Guias Reformulados -->
-      <div class="section-title-row">
-        <h2>📘 Seu Protocolo Completo &amp; Bônus Inclusos</h2>
-        <span id="main-count" class="section-count"></span>
+      <div class="section-head">
+        <h2>📚 Seus 5 Guias Principais</h2>
+        <span>✓ Acesso Vitalício Liberado</span>
       </div>
-      <section id="main-deliverables" class="cards-grid"></section>
+      <div id="main-grid" class="grid"></div>
 
-      <!-- Módulo 2: Upsell 01 e Downsell 01 -->
-      <div class="section-title-row">
-        <h2>✨ Bibliotecas Complementares</h2>
-        <span id="extra-count" class="section-count"></span>
+      <div class="section-head">
+        <h2>✨ Guias Complementares &amp; Bibliotecas Extras</h2>
+        <span id="extras-status-label">Desbloqueie no seu acesso</span>
       </div>
-      <section id="extra-deliverables" class="cards-grid"></section>
+      <div id="extras-grid" class="grid"></div>
 
-      <!-- Suporte -->
       <section class="support-card">
-        <div>
-          <h3>Precisa de ajuda com o seu acesso ou download?</h3>
-          <p>Nossa equipe de suporte atende rapidamente pelo e-mail <strong>assessoria7digitos@proton.me</strong>.</p>
-        </div>
+        <h3>Ficou com alguma dúvida sobre os materiais?</h3>
+        <p>Nosso suporte oficial responde diretamente por e-mail para ajudar com downloads, acesso ou dúvidas sobre a rotina.</p>
         <a
-          id="support-link"
-          href="mailto:assessoria7digitos@proton.me?subject=Suporte%20-%20%C3%81rea%20de%20Membros%20Protocolo%20H%C3%A1lito%20Fresco"
           class="btn-support"
+          href="mailto:assessoria7digitos@proton.me?subject=Suporte%20-%20%C3%81rea%20de%20Membros%20Protocolo%20H%C3%A1lito%20Fresco"
         >
-          ✉️ Enviar E-mail ao Suporte
+          ✉️ Falar com o Suporte (assessoria7digitos@proton.me)
         </a>
       </section>
     </main>
 
     <footer>
-      <p><strong>Protocolo Hálito Fresco</strong> © <span id="current-year"></span> — Todos os direitos reservados.</p>
+      <p><strong>Protocolo Hálito Fresco</strong> © <span id="year"></span> — Todos os direitos reservados.</p>
+      <p>Material informativo e educacional sobre rotina natural de higiene bucal. Não substitui acompanhamento médico ou odontológico.</p>
     </footer>
   </div>
 
-  <!-- =====================================================================
-       CONFIGURAÇÃO CENTRAL (TODOS OS PDFS JÁ MAPEADOS NA PASTA /pdfs/)
-  ===================================================================== -->
   <script>
-    const CONFIG = {
-      modoAcesso: 'aberto_por_email',
-      emailsAutorizados: ['teste@protocolohalitofresco.com'],
-      destravarExtrasParaTodos: false,
-
-      // -------------------------------------------------------------------
-      // MÓDULO 1: 5 PDFs PRINCIPAIS (INCLUINDO OS 2 REFORMULADOS)
-      // Basta colocar os 5 PDFs dentro da pasta /pdfs/ na Vercel com os
-      // nomes exatos listados em pdfUrl abaixo.
-      // -------------------------------------------------------------------
-      entregaveisPrincipais: [
-        {
-          id: 'protocolo-principal',
-          icone: '📘',
-          selo: 'Guia Principal',
-          tipoSelo: 'badge-main',
-          destaque: true,
-          titulo: 'Protocolo Hálito Fresco — Guia Completo',
-          descricao: 'O método natural de 3 minutos com os 5 ingredientes simples, modo de preparo e rotina completa de 4 dias.',
-          pdfUrl: '/pdfs/protocolo-halito-fresco.pdf',
-          nomeArquivo: 'Protocolo-Halito-Fresco-Guia-Completo.pdf'
+    (function () {
+      // Storage seguro (funciona mesmo em aba anônima ou webview restrita no iOS/Android)
+      const memoryStore = {};
+      const safeStorage = {
+        get: function (key) {
+          try {
+            return window.localStorage.getItem(key);
+          } catch (e) {
+            return memoryStore[key] || null;
+          }
         },
-        {
-          id: 'elixir-natural-14-dias',
-          icone: '🧪',
-          selo: 'Guia 14 Dias',
-          tipoSelo: 'badge-new',
-          destaque: false,
-          titulo: 'Receita do Elixir Natural Contra Mau Hálito',
-          descricao: 'Fórmula do enxaguante bucal caseiro com 7 ingredientes naturais, técnica de bochecho otimizada e cronograma de 14 dias.',
-          pdfUrl: '/pdfs/protocolo-halito-fresco-elixir.pdf',
-          nomeArquivo: 'Protocolo-Halito-Fresco-Elixir-Natural.pdf'
+        set: function (key, value) {
+          memoryStore[key] = value;
+          try {
+            window.localStorage.setItem(key, value);
+          } catch (e) {
+            // fallback em memória
+          }
         },
-        {
-          id: 'protocolo-14-dias-pasta',
-          icone: '🪥',
-          selo: 'Fórmula em Pasta',
-          tipoSelo: 'badge-new',
-          destaque: false,
-          titulo: 'Protocolo 14 Dias Hálito Fresco — Fórmula em Pasta',
-          descricao: 'Creme dental natural potencializado com óleo de coco, melaleuca e hortelã-pimenta, protocolo manhã/noite e diário do hálito.',
-          pdfUrl: '/pdfs/protocolo-14-dias-pasta.pdf',
-          nomeArquivo: 'Protocolo-14-Dias-Formula-em-Pasta.pdf'
-        },
-        {
-          id: 'manual-limpeza-lingua',
-          icone: '🌿',
-          selo: 'Bônus Incluso',
-          tipoSelo: 'badge-bonus',
-          destaque: false,
-          titulo: 'Manual da Limpeza Profunda da Língua',
-          descricao: 'Técnica segura baseada em evidências para eliminar a saburra lingual, escolher o raspador ideal e evitar náusea.',
-          pdfUrl: '/pdfs/manual-limpeza-lingua.pdf',
-          nomeArquivo: 'Manual-Limpeza-Profunda-da-Lingua.pdf'
-        },
-        {
-          id: 'checklist-4-10-dias',
-          icone: '✅',
-          selo: 'Plano de Ação',
-          tipoSelo: 'badge-bonus',
-          destaque: false,
-          titulo: 'Checklist Diário 4 + 10 Dias & Medidas Exatas',
-          descricao: 'Resumo prático com medidas exatas, rotina de 4 dias intensivos e rastreador de mais 10 dias de hábitos para resultados duradouros.',
-          pdfUrl: '/pdfs/checklist-4-dias.pdf',
-          nomeArquivo: 'Checklist-Diario-4-mais-10-Dias.pdf'
+        remove: function (key) {
+          delete memoryStore[key];
+          try {
+            window.localStorage.removeItem(key);
+          } catch (e) {
+            // ignore
+          }
         }
-      ],
+      };
 
-      // -------------------------------------------------------------------
-      // MÓDULO 2: UPSELL 01 E DOWNSELL 01
-      // Link de entrega Upsell 01 na Cakto:  /membros?upsell=1
-      // Link de entrega Downsell 01 na Cakto: /membros?downsell=1
-      // -------------------------------------------------------------------
-      entregaveisExtras: [
+      const STORAGE_EMAIL = 'phf_member_email_v7';
+      const STORAGE_DONE = 'phf_done_guides_v7';
+      const STORAGE_UNLOCKS = 'phf_unlocked_extras_v7';
+
+      const MAIN_GUIDES = [
         {
-          id: 'upsell-30-receitas',
-          icone: '🍵',
-          chaveLiberacao: 'upsell',
-          titulo: 'Biblioteca Completa: 30 Receitas Naturais',
-          descricao: '30 infusões, chás e tônicos caseiros organizados por objetivo: digestão leve, desinchaço, imunidade, energia, sono e frescor.',
+          id: 'guia-principal',
+          icon: '📘',
+          tag: 'Módulo 01',
+          title: 'Protocolo Hálito Fresco — Guia Completo',
+          desc: 'O passo a passo completo para atacar o Ciclo da Halitoxina nas 3 frentes: boca, estômago e focos ocultos.',
+          pdfUrl: '/pdfs/protocolo-halito-fresco.pdf'
+        },
+        {
+          id: 'elixir',
+          icon: '🍵',
+          tag: 'Módulo 02',
+          title: 'Receita do Elixir Contra o Mau Hálito',
+          desc: 'Fórmula caseira de 3 minutos com 5 ingredientes simples de mercado, dosagens exatas e horários ideais.',
+          pdfUrl: '/pdfs/protocolo-halito-fresco-elixir.pdf'
+        },
+        {
+          id: 'pasta-14-dias',
+          icon: '🌿',
+          tag: 'Módulo 03',
+          title: 'Protocolo de 14 Dias — Pasta & Rotina',
+          desc: 'Guia de 2 semanas para consolidar a flora bucal equilibrada e manter a sensação de frescor prolongado.',
+          pdfUrl: '/pdfs/protocolo-14-dias-pasta.pdf'
+        },
+        {
+          id: 'limpeza-lingua',
+          icon: '👅',
+          tag: 'Bônus 01',
+          title: 'Manual da Limpeza da Língua',
+          desc: 'Técnica segura para remover a saburra lingual sem machucar as papilas e evitar o retorno do odor.',
+          pdfUrl: '/pdfs/manual-limpeza-lingua.pdf'
+        },
+        {
+          id: 'checklist-4-dias',
+          icon: '✅',
+          tag: 'Bônus 02',
+          title: 'Checklist Prático de 4 Dias',
+          desc: 'Roteiro diário manhã e noite para acompanhar sua evolução nos primeiros 4 dias do protocolo.',
+          pdfUrl: '/pdfs/checklist-4-dias.pdf'
+        }
+      ];
+
+      const EXTRA_GUIDES = [
+        {
+          key: 'bump1',
+          icon: '🛡️',
+          badgeLocked: 'Order Bump • R$ 14,90',
+          title: 'Guia SOS Cáseos & Tártaro',
+          desc: 'Rotina segura de 2 minutos para higienizar os focos ocultos da garganta (cáseos) e prevenir o acúmulo de placa e tártaro.',
+          pdfUrl: '/pdfs/guia-sos-caseos-tartaro.pdf',
+          linkCompraCakto: 'https://pay.cakto.com.br/3tkxswe_1526999',
+          preco: 'R$ 14,90'
+        },
+        {
+          key: 'bump2',
+          icon: '✨',
+          badgeLocked: 'Order Bump • R$ 12,90',
+          title: 'Guia Sorriso Branco Natural em Casa',
+          desc: 'Protocolo suave de 14 dias para ajudar a remover manchas superficiais de café, chá e vinho sem desgastar o esmalte.',
+          pdfUrl: '/pdfs/guia-sorriso-branco-natural.pdf',
+          linkCompraCakto: 'https://pay.cakto.com.br/3hfj3wu_1527060',
+          preco: 'R$ 12,90'
+        },
+        {
+          key: 'upsell',
+          icon: '📖',
+          badgeLocked: 'Biblioteca Completa • R$ 42,00',
+          title: '30 Receitas Naturais para Toda a Família',
+          desc: 'Chás, infusões e tônicos caseiros rápidos para digestão leve, desinchaço, imunidade, energia e bem-estar diário.',
           pdfUrl: '/pdfs/30-receitas-naturais.pdf',
-          nomeArquivo: 'Biblioteca-30-Receitas-Naturais.pdf',
           linkCompraCakto: 'https://pay.cakto.com.br/3ekbn9q_1512396',
-          textoBotaoCompra: '🔒 Liberar por R$ 42,00'
+          preco: 'R$ 42,00'
         },
         {
-          id: 'downsell-15-receitas',
-          icone: '🌱',
-          chaveLiberacao: 'downsell',
-          titulo: 'Edição Essencial: 15 Receitas Naturais Mais Pedidas',
-          descricao: 'Seleção enxuta com as 15 fórmulas naturais mais elogiadas para o bem-estar diário de toda a família.',
+          key: 'downsell',
+          icon: '🌱',
+          badgeLocked: 'Edição Essencial • R$ 19,90',
+          title: '15 Receitas Naturais Essenciais',
+          desc: 'As 15 fórmulas naturais mais pedidas para digestão, desinchaço, imunidade e frescor com preparo em 3 minutos.',
           pdfUrl: '/pdfs/15-receitas-naturais.pdf',
-          nomeArquivo: '15-Receitas-Naturais-Essenciais.pdf',
           linkCompraCakto: 'https://pay.cakto.com.br/4bwosba',
-          textoBotaoCompra: '🔒 Liberar por R$ 19,90'
+          preco: 'R$ 19,90'
         }
-      ]
-    };
+      ];
 
-    const STORAGE_EMAIL_KEY = 'phf_member_email';
-    const STORAGE_UNLOCKS_KEY = 'phf_member_unlocks';
-    const STORAGE_DOWNLOADS_KEY = 'phf_member_downloads';
-
-    // Armazenamento seguro: funciona mesmo no Safari privado, WebView do Instagram/WhatsApp ou navegador restrito
-    const memoryStorage = {};
-    const safeStorage = {
-      get: function (key) {
+      function readJson(key, fallback) {
         try {
-          return window.localStorage.getItem(key);
+          const raw = safeStorage.get(key);
+          return raw ? JSON.parse(raw) : fallback;
         } catch (e) {
-          return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+          return fallback;
         }
-      },
-      set: function (key, value) {
-        memoryStorage[key] = value;
+      }
+
+      function writeJson(key, value) {
         try {
-          window.localStorage.setItem(key, value);
+          safeStorage.set(key, JSON.stringify(value));
         } catch (e) {
-          // Fallback em memória já preenchido
-        }
-      },
-      remove: function (key) {
-        delete memoryStorage[key];
-        try {
-          window.localStorage.removeItem(key);
-        } catch (e) {
-          // Ignora erro em ambiente restrito
+          // ignore
         }
       }
-    };
 
-    document.getElementById('current-year').textContent = new Date().getFullYear();
+      // Captura e acumula desbloqueios da URL (?upsell=1, ?downsell=1, ?bump1=1, ?bump2=1)
+      function syncUnlocksFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const unlocks = readJson(STORAGE_UNLOCKS, {});
+        const newlyUnlocked = [];
 
-    function getUrlParams() {
-      try {
-        return new URLSearchParams(window.location.search);
-      } catch (e) {
-        return { get: function () { return null; } };
+        const mapNames = {
+          bump1: 'Guia SOS Cáseos & Tártaro',
+          bump2: 'Guia Sorriso Branco Natural em Casa',
+          upsell: 'Biblioteca Completa (30 Receitas Naturais)',
+          downsell: 'Edição Essencial (15 Receitas Naturais)'
+        };
+
+        ['bump1', 'bump2', 'upsell', 'downsell'].forEach(function (k) {
+          const val = params.get(k);
+          if (val === '1' || val === 'true') {
+            if (!unlocks[k]) {
+              newlyUnlocked.push(mapNames[k]);
+            }
+            unlocks[k] = true;
+          }
+        });
+
+        writeJson(STORAGE_UNLOCKS, unlocks);
+        return { unlocks: unlocks, newlyUnlocked: newlyUnlocked };
       }
-    }
 
-    function getSavedUnlocks() {
-      try {
-        return JSON.parse(safeStorage.get(STORAGE_UNLOCKS_KEY) || '{}');
-      } catch (e) {
-        return {};
+      function buildCheckoutUrl(baseUrl) {
+        const params = new URLSearchParams(window.location.search);
+        ['bump1', 'bump2', 'upsell', 'downsell'].forEach(function (k) {
+          params.delete(k);
+        });
+        const qs = params.toString();
+        if (!qs) return baseUrl;
+        return baseUrl + (baseUrl.indexOf('?') === -1 ? '?' : '&') + qs;
       }
-    }
 
-    function saveUnlockFromUrl() {
-      const params = getUrlParams();
-      const unlocks = getSavedUnlocks();
-      if (params.get('upsell') === '1' || params.get('acesso') === 'completo') {
-        unlocks.upsell = true;
-        unlocks.downsell = true;
-      }
-      if (params.get('downsell') === '1') {
-        unlocks.downsell = true;
-      }
-      safeStorage.set(STORAGE_UNLOCKS_KEY, JSON.stringify(unlocks));
-    }
+      function renderApp(email, state) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('member-app').classList.remove('hidden');
+        document.getElementById('user-email-label').textContent = email;
 
-    function getDownloadedIds() {
-      try {
-        return JSON.parse(safeStorage.get(STORAGE_DOWNLOADS_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function markDownloaded(id) {
-      const list = getDownloadedIds();
-      if (!list.includes(id)) {
-        list.push(id);
-        safeStorage.set(STORAGE_DOWNLOADS_KEY, JSON.stringify(list));
-        renderDeliverables();
-      }
-    }
-
-    function updateProgress(downloaded) {
-      const mainIds = CONFIG.entregaveisPrincipais.map((i) => i.id);
-      const count = mainIds.filter((id) => downloaded.includes(id)).length;
-      const total = mainIds.length;
-      const pct = Math.round((count / total) * 100);
-      document.getElementById('progress-fill').style.width = pct + '%';
-      document.getElementById('progress-text').textContent =
-        count + ' de ' + total + ' guias principais baixados (' + pct + '%)';
-    }
-
-    function renderDeliverables() {
-      const unlocks = getSavedUnlocks();
-      const downloaded = getDownloadedIds();
-      updateProgress(downloaded);
-
-      const mainContainer = document.getElementById('main-deliverables');
-      const extraContainer = document.getElementById('extra-deliverables');
-
-      document.getElementById('main-count').textContent =
-        CONFIG.entregaveisPrincipais.length + ' PDFs liberados';
-
-      mainContainer.innerHTML = CONFIG.entregaveisPrincipais.map((item) => {
-        const isDone = downloaded.includes(item.id);
-        return `
-          <article class="ebook-card ${item.destaque ? 'featured' : ''}">
-            <div class="ebook-left">
-              <div class="ebook-cover">
-                <span>${item.icone}</span>
-                <small>PDF</small>
-              </div>
-              <div class="ebook-info">
-                <div class="ebook-meta">
-                  <span class="badge ${item.tipoSelo || 'badge-bonus'}">${item.selo}</span>
-                  ${isDone ? '<span class="badge badge-done">✓ Baixado</span>' : ''}
-                </div>
-                <h3>${item.titulo}</h3>
-                <p>${item.descricao}</p>
-              </div>
-            </div>
-            <div class="ebook-actions">
-              <a
-                href="${item.pdfUrl}"
-                download="${item.nomeArquivo}"
-                class="btn-download"
-                onclick="markDownloaded('${item.id}')"
-              >
-                ⬇ Baixar PDF
-              </a>
-              <a
-                href="${item.pdfUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-view"
-                onclick="markDownloaded('${item.id}')"
-              >
-                👁 Abrir agora
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      let unlockedExtrasCount = 0;
-
-      extraContainer.innerHTML = CONFIG.entregaveisExtras.map((item) => {
-        const isUnlocked = CONFIG.destravarExtrasParaTodos || Boolean(unlocks[item.chaveLiberacao]);
-        if (isUnlocked) unlockedExtrasCount++;
-        const isDone = downloaded.includes(item.id);
-
-        if (isUnlocked) {
-          return `
-            <article class="ebook-card">
-              <div class="ebook-left">
-                <div class="ebook-cover">
-                  <span>${item.icone}</span>
-                  <small>PDF</small>
-                </div>
-                <div class="ebook-info">
-                  <div class="ebook-meta">
-                    <span class="badge badge-main">Liberado</span>
-                    ${isDone ? '<span class="badge badge-done">✓ Baixado</span>' : ''}
-                  </div>
-                  <h3>${item.titulo}</h3>
-                  <p>${item.descricao}</p>
-                </div>
-              </div>
-              <div class="ebook-actions">
-                <a
-                  href="${item.pdfUrl}"
-                  download="${item.nomeArquivo}"
-                  class="btn-download"
-                  onclick="markDownloaded('${item.id}')"
-                >
-                  ⬇ Baixar PDF
-                </a>
-                <a
-                  href="${item.pdfUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-view"
-                  onclick="markDownloaded('${item.id}')"
-                >
-                  👁 Abrir agora
-                </a>
-              </div>
-            </article>
-          `;
+        const toastEl = document.getElementById('unlock-toast');
+        if (state.newlyUnlocked.length > 0) {
+          toastEl.textContent = '🎉 Novo material desbloqueado no seu acesso: ' + state.newlyUnlocked.join(' + ') + '!';
+          toastEl.classList.remove('hidden');
+        } else {
+          toastEl.classList.add('hidden');
         }
 
-        return `
-          <article class="ebook-card locked">
-            <div class="ebook-left">
-              <div class="ebook-cover">
-                <span>🔒</span>
-                <small>EXTRA</small>
-              </div>
-              <div class="ebook-info">
-                <div class="ebook-meta">
-                  <span class="badge badge-locked">Upgrade Opcional</span>
-                </div>
-                <h3>${item.titulo}</h3>
-                <p>${item.descricao}</p>
-              </div>
-            </div>
-            <div class="ebook-actions">
-              <a
-                href="${item.linkCompraCakto}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-unlock"
-              >
-                ${item.textoBotaoCompra}
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      document.getElementById('extra-count').textContent =
-        unlockedExtrasCount > 0
-          ? unlockedExtrasCount + ' extra(s) liberado(s)'
-          : 'Upgrades opcionais';
-    }
-
-    function showMembersArea(email) {
-      const emailInput = document.getElementById('buyer-email');
-      if (emailInput) emailInput.blur();
-      document.getElementById('logged-email').textContent = email;
-      document.getElementById('login-screen').classList.add('hidden');
-      document.getElementById('members-screen').classList.remove('hidden');
-      renderDeliverables();
-      window.scrollTo(0, 0);
-    }
-
-    function showLoginScreen() {
-      document.getElementById('members-screen').classList.add('hidden');
-      document.getElementById('login-screen').classList.remove('hidden');
-      window.scrollTo(0, 0);
-    }
-
-    function sanitizeEmail(raw) {
-      return String(raw || '').replace(/\s+/g, '').toLowerCase();
-    }
-
-    function isValidEmail(email) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    }
-
-    function showLoginError(message) {
-      const errorEl = document.getElementById('login-error');
-      const emailInput = document.getElementById('buyer-email');
-      errorEl.textContent = message;
-      errorEl.classList.remove('hidden');
-      if (emailInput) {
-        emailInput.classList.add('is-invalid');
-        emailInput.focus();
-      }
-    }
-
-    function clearLoginError() {
-      const errorEl = document.getElementById('login-error');
-      const emailInput = document.getElementById('buyer-email');
-      errorEl.classList.add('hidden');
-      if (emailInput) emailInput.classList.remove('is-invalid');
-    }
-
-    function handleLogin(rawEmail) {
-      const email = sanitizeEmail(rawEmail);
-
-      if (!isValidEmail(email)) {
-        showLoginError('Por favor, digite um e-mail válido (ex.: nome@email.com).');
-        return;
+        renderMainGuides();
+        renderExtraGuides(state.unlocks);
       }
 
-      if (CONFIG.modoAcesso === 'lista_fechada' && !CONFIG.emailsAutorizados.includes(email)) {
-        showLoginError('E-mail não encontrado. Verifique se digitou o mesmo e-mail usado na compra.');
-        return;
+      function renderMainGuides() {
+        const doneMap = readJson(STORAGE_DONE, {});
+        const grid = document.getElementById('main-grid');
+        grid.innerHTML = '';
+
+        let completedCount = 0;
+
+        MAIN_GUIDES.forEach(function (item) {
+          const isDone = !!doneMap[item.id];
+          if (isDone) completedCount++;
+
+          const card = document.createElement('article');
+          card.className = 'card' + (isDone ? ' done' : '');
+          card.innerHTML =
+            '<div>' +
+              '<div class="card-top">' +
+                '<div class="card-icon">' + item.icon + '</div>' +
+                '<span class="badge badge-ok">' + (isDone ? '✓ Concluído' : item.tag) + '</span>' +
+              '</div>' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.desc + '</p>' +
+            '</div>' +
+            '<div class="card-actions">' +
+              '<div class="btn-row">' +
+                '<a class="btn-open" href="' + item.pdfUrl + '" target="_blank" rel="noopener">👁️ Abrir PDF</a>' +
+                '<a class="btn-download" href="' + item.pdfUrl + '" download>⬇️ Baixar</a>' +
+              '</div>' +
+              '<button type="button" class="btn-check" data-guide-id="' + item.id + '">' +
+                (isDone ? '✓ Marcado como concluído' : 'Marcar como concluído') +
+              '</button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+
+        const pct = Math.round((completedCount / MAIN_GUIDES.length) * 100);
+        document.getElementById('progress-text').textContent = completedCount + ' de ' + MAIN_GUIDES.length + ' concluídos (' + pct + '%)';
+        document.getElementById('progress-fill').style.width = pct + '%';
       }
 
-      clearLoginError();
-      safeStorage.set(STORAGE_EMAIL_KEY, email);
-      showMembersArea(email);
-    }
+      function renderExtraGuides(unlocks) {
+        const grid = document.getElementById('extras-grid');
+        grid.innerHTML = '';
 
-    const loginForm = document.getElementById('login-form');
-    const emailInputEl = document.getElementById('buyer-email');
-    const logoutBtn = document.getElementById('logout-btn');
+        let unlockedCount = 0;
 
-    if (emailInputEl) {
-      emailInputEl.addEventListener('input', clearLoginError);
-    }
+        EXTRA_GUIDES.forEach(function (item) {
+          const isUnlocked = !!unlocks[item.key];
+          if (isUnlocked) unlockedCount++;
 
-    if (loginForm) {
-      loginForm.addEventListener('submit', function (e) {
+          const card = document.createElement('article');
+          card.className = 'card' + (isUnlocked ? '' : ' locked');
+
+          if (isUnlocked) {
+            card.innerHTML =
+              '<div>' +
+                '<div class="card-top">' +
+                  '<div class="card-icon">' + item.icon + '</div>' +
+                  '<span class="badge badge-ok">✓ Liberado</span>' +
+                '</div>' +
+                '<h3>' + item.title + '</h3>' +
+                '<p>' + item.desc + '</p>' +
+              '</div>' +
+              '<div class="card-actions">' +
+                '<div class="btn-row">' +
+                  '<a class="btn-open" href="' + item.pdfUrl + '" target="_blank" rel="noopener">👁️ Abrir PDF</a>' +
+                  '<a class="btn-download" href="' + item.pdfUrl + '" download>⬇️ Baixar</a>' +
+                '</div>' +
+              '</div>';
+          } else {
+            const checkoutHref = buildCheckoutUrl(item.linkCompraCakto);
+            card.innerHTML =
+              '<div>' +
+                '<div class="card-top">' +
+                  '<div class="card-icon">🔒</div>' +
+                  '<span class="badge badge-lock">' + item.badgeLocked + '</span>' +
+                '</div>' +
+                '<h3>' + item.title + '</h3>' +
+                '<p>' + item.desc + '</p>' +
+              '</div>' +
+              '<div class="card-actions">' +
+                '<a class="btn-unlock" href="' + checkoutHref + '" target="_blank" rel="noopener">🔓 Desbloquear agora</a>' +
+                '<div class="price-tag">Pagamento único de <strong>' + item.preco + '</strong> • Liberação imediata</div>' +
+              '</div>';
+          }
+
+          grid.appendChild(card);
+        });
+
+        const label = document.getElementById('extras-status-label');
+        label.textContent = unlockedCount > 0
+          ? unlockedCount + ' de ' + EXTRA_GUIDES.length + ' extras liberados'
+          : 'Disponíveis para desbloqueio imediato';
+      }
+
+      // Eventos de conclusão de guias
+      document.getElementById('main-grid').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-guide-id]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-guide-id');
+        const doneMap = readJson(STORAGE_DONE, {});
+        doneMap[id] = !doneMap[id];
+        writeJson(STORAGE_DONE, doneMap);
+        renderMainGuides();
+      });
+
+      // Inicialização
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const urlState = syncUnlocksFromUrl();
+
+      if (urlState.newlyUnlocked.length > 0) {
+        const notice = document.getElementById('login-unlock-notice');
+        notice.textContent = '✓ Identificamos a liberação de: ' + urlState.newlyUnlocked.join(' + ') + '. Entre com seu e-mail para baixar!';
+        notice.classList.remove('hidden');
+      }
+
+      const savedEmail = safeStorage.get(STORAGE_EMAIL);
+      if (savedEmail) {
+        renderApp(savedEmail, urlState);
+      }
+
+      document.getElementById('login-form').addEventListener('submit', function (e) {
         e.preventDefault();
-        handleLogin(emailInputEl ? emailInputEl.value : '');
+        const input = document.getElementById('member-email');
+        const err = document.getElementById('login-error');
+        const email = (input.value || '').trim().toLowerCase();
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          err.textContent = 'Por favor, digite um e-mail válido para acessar sua área de membros.';
+          err.classList.remove('hidden');
+          input.focus();
+          return;
+        }
+
+        err.classList.add('hidden');
+        safeStorage.set(STORAGE_EMAIL, email);
+        renderApp(email, urlState);
       });
-    }
 
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', function () {
-        safeStorage.remove(STORAGE_EMAIL_KEY);
-        if (emailInputEl) emailInputEl.value = '';
-        clearLoginError();
-        showLoginScreen();
+      document.getElementById('btn-logout').addEventListener('click', function () {
+        safeStorage.remove(STORAGE_EMAIL);
+        document.getElementById('member-app').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('member-email').value = '';
       });
-    }
-
-    (function init() {
-      saveUnlockFromUrl();
-      const params = getUrlParams();
-      const emailFromUrl = sanitizeEmail(params.get('email'));
-      const savedEmail = safeStorage.get(STORAGE_EMAIL_KEY);
-
-      if (emailFromUrl && isValidEmail(emailFromUrl)) {
-        handleLogin(emailFromUrl);
-      } else if (savedEmail) {
-        showMembersArea(savedEmail);
-      } else {
-        showLoginScreen();
-      }
     })();
   </script>
 </body>
