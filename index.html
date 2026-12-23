@@ -370,9 +370,9 @@ window.QZ = {
   logo: "",                           // endereço do logo (vazio = usa o logo já embutido no arquivo)
 
   // ---- CHECKOUT ----
-  checkout: "https://pay.cakto.com.br/mgstxqs_1496181",   // checkout da OFERTA principal (R$ 67,00)
-  de: "97", por: "67",                // preço da oferta principal: De R$ 97 por R$ 67 (31% OFF)
-  rd: { de: "67", por: "37", checkout: "https://pay.cakto.com.br/84nmttx" },   // OFERTA DA ROLETA: De R$ 67 por R$ 37 (45% OFF)
+  checkout: "https://pay.cakto.com.br/mgstxqs_1496181",   // checkout da OFERTA principal (R$ 37,00)
+  de: "97", por: "37",                // preço da oferta principal: De R$ 97 por R$ 67 (62% OFF)
+  rd: { de: "37", por: "19.90", checkout: "https://pay.cakto.com.br/84nmttx" },   // OFERTA DA ROLETA: De R$ 37 por R$ 19,90 (46% OFF)
 
   // ---- CONDIÇÕES E URGÊNCIA ----
   dias: "7",                          // dias de garantia (igual ao configurado na Cakto)
@@ -1056,7 +1056,7 @@ d.addEventListener('click',function(e){
 };window.__init_roleta=function(){if(window.__ri)return;window.__ri=1;
 (function(){var d=document,C=window.QZ||{},R=C.rd||{},dl=window.dataLayer=window.dataLayer||[],SFX=window.__QZ_SFX;
 var de=+R.de||+C.de,por=+R.por||+C.por,pct=(de>0&&por>0&&por<de)?Math.round((1-por/de)*100):45,P=pct?pct+'% DE DESCONTO':'UM DESCONTO EXCLUSIVO';
-var fm=function(v){return String(v).replace('.',',')};
+var fm=function(v){return (v%1?v.toFixed(2):String(v)).replace('.',',')};
 (function(){var b=d.getElementById('brand');if(C.logo){var im=new Image();im.src=C.logo;im.alt=C.brand||'';im.style.cssText='height:54px;width:auto;max-width:78%;display:block;margin:0 auto';b.appendChild(im)}else b.textContent=C.brand||''})();
 d.querySelectorAll('#v-roleta .pn').forEach(function(e){e.textContent=C.brand||'Protocolo Hálito Fresco'});
 var p1=d.getElementById('p1'),p3=d.getElementById('p3'),p4=d.getElementById('p4');
