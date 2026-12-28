@@ -309,13 +309,13 @@ background:linear-gradient(180deg,#FB8F45,#F97316 55%,#EC6A0C);box-shadow:inset 
 <div class="wheelbox"><svg class="ptr" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 38L2 8a17 17 0 0 1 30 0z" fill="#fff" stroke="#0B3B3C" stroke-width="2.5"/></svg><div class="disc" id="disc"><svg viewBox="0 0 320 320" role="img" aria-label="Roleta da oferta final"><g id="wh"></g></svg></div><div class="hub"></div></div>
 <button class="btn" id="go" type="button">GIRAR ROLETA<i>↻</i></button>
 <div class="chip" id="chip"></div>
-<p class="note">Todo visitante que gira a roleta recebe esta mesma oferta final.</p>
+<p class="note">Oferta exclusiva para você, gire a roleta e garanta desconto.</p>
 </main>
 
 <section class="w" id="duvidas" style="padding-top:0">
 <div class="rol-summary" id="rol-summary" style="display:none">
   <h3>🎉 Seu desconto de <span id="rs-pct">69%</span> está ativo!</h3>
-  <div class="rs-row"><s id="rs-de">De R$97 </s><b id="rs-por">R$29,90 </b><span class="rs-pill">Pagamento único · Garantia {dias} dias</span></div>
+  <div class="rs-row"><s id="rs-de">De R$97 </s><b id="rs-por">R$ 37 </b><span class="rs-pill">Pagamento único · Garantia {dias} dias</span></div>
   <div class="q-cta"><a class="btn" id="cta3" href="https://pay.cakto.com.br/84nmttx">GARANTIR DESCONTO AGORA<i>→</i></a></div>
 </div>
 <h2>Ficou com <em>dúvidas?</em></h2>
@@ -335,7 +335,7 @@ background:linear-gradient(180deg,#FB8F45,#F97316 55%,#EC6A0C);box-shadow:inset 
   <div class="rol-price">
     <div class="rp-from"><small>de</small><s id="p3">R$97</s></div>
     <div class="rp-arr">➜</div>
-    <div class="rp-to"><small>por apenas</small><b id="p4">R$29,90</b></div>
+    <div class="rp-to"><small>por apenas</small><b id="p4">R$37</b></div>
   </div>
   <div class="rol-trust">
     <div class="rol-pts">
@@ -370,9 +370,9 @@ window.QZ = {
   logo: "",                           // endereço do logo (vazio = usa o logo já embutido no arquivo)
 
   // ---- CHECKOUT ----
-  checkout: "https://pay.cakto.com.br/mgstxqs_1496181",   // checkout da OFERTA principal (R$ 29.90)
-  de: "97", por: "29.90",                // preço da oferta principal: De R$ 97 por R$ 37 (69% OFF)
-  rd: { de: "37", por: "19.90", checkout: "https://pay.cakto.com.br/84nmttx" },   // OFERTA DA ROLETA: De R$29,90 por R$19,90 (33% OFF)
+  checkout: "https://pay.cakto.com.br/mgstxqs_1496181",   // checkout da OFERTA principal (R$ 37)
+  de: "97", por: "37",                // preço da oferta principal: De R$ 97 por R$ 37 (62% OFF)
+  rd: { de: "37", por: "19.90", checkout: "https://pay.cakto.com.br/84nmttx" },   // OFERTA DA ROLETA: De R$37 por R$19,90 (36% OFF)
 
   // ---- CONDIÇÕES E URGÊNCIA ----
   dias: "7",                          // dias de garantia (igual ao configurado na Cakto)
@@ -394,7 +394,7 @@ window.QZ = {
   // ---- AJUSTES ----
   motion: "",                         // "full" = força todos os efeitos mesmo com "reduzir movimento"
   autoRoletaDelay: 15000,             // 15 segundos na página de oferta -> redireciona automaticamente para a roleta (desktop e mobile)
-  exitDelay: 07,                       // gatilhos de saída/voltar já ativos desde o 1º segundo na página de oferta (desktop e mobile)
+  exitDelay: 01,                       // gatilhos de saída/voltar já ativos desde o 1º segundo na página de oferta (desktop e mobile)
   scrollBottomPct: 0.82,              // % da página que o lead precisa descer (chegar até o final)
   scrollUpHalfPct: 0.75,              // % da página que precisa subir após o final (75%) para abrir a roleta
   roletaUrl: "#/roleta",
