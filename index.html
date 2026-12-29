@@ -1146,4 +1146,6 @@ function handleNav(){
 window.addEventListener('hashchange',handleNav);
 window.addEventListener('popstate',handleNav);
 show(nm());
+var _u=location.search.slice(1);try{_u?sessionStorage.setItem("_u",_u):_u=sessionStorage.getItem("_u")||""}catch(e){}
+document.addEventListener("click",function(e){var a=e.target.closest('a[href*="pay.cakto.com.br"]');if(a&&_u&&a.href.indexOf(_u)<0)a.href+=(a.href.indexOf("?")<0?"?":"&")+_u;},true);
 })();</script></body></html>
